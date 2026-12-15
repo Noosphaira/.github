@@ -21,10 +21,10 @@ The full rules for agents and people are in the Universal section of `repo-files
 | `rulesets/develop.json`, `rulesets/master.json` | The organization rulesets "develop" and "master". |
 | `rulesets/apply.sh` | Creates the rulesets through the API. |
 | `rulesets/repository-ci.json` | Repository ruleset "ci": requires the job `format, lint and test` on `develop` and `master`. Create it in a repository after its CI exists: `gh api repos/Noosphaira/<repository>/rulesets --method POST --input rulesets/repository-ci.json`. |
-| `repo-files/` | Files that every repository gets, at the paths they have in a repository. |
+| `repo-files/` | Files that every repository gets, at the paths they have in a repository. The skills are in `.agents/skills/`, which Codex and Pi read; `.claude/skills/` holds a link to each, for Claude Code. |
 | `.github/workflows/repository-setup.yml`, `scripts/setup-repos.sh` | Sets up new repositories automatically. See "Set up a repository". |
 | `agent/gh-app-token` | Token script for the machines that run coding agents. |
-| `AGENTS.md`, `.claude/`, `.githooks/` | This repository's own copy of the repository files. |
+| `AGENTS.md`, `.agents/`, `.claude/`, `.githooks/` | This repository's own copy of the repository files. |
 
 ## Enforcement
 
@@ -55,7 +55,7 @@ To run the workflow at once: Actions > repository-setup > Run workflow. The inpu
 Manual setup, the same steps:
 
 1. Create `master` from `develop`, and make `develop` the default branch.
-2. On a branch from `develop`, copy the contents of `repo-files/` into the repository. Make the three hooks in `.githooks/` executable.
+2. On a branch from `develop`, copy the contents of `repo-files/` into the repository with `cp -R`, which keeps the links in `.claude/skills/`. Make the three hooks in `.githooks/` executable.
 3. Fill the Project section of `AGENTS.md`.
 4. Open a pull request to `develop`.
 5. Add `.github/workflows/ci.yml` with the job `format, lint and test`, then create the repository ruleset from `rulesets/repository-ci.json`.

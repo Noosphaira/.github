@@ -31,8 +31,13 @@ jobs:
         run: |
           set -eo pipefail
           for f in .githooks/pre-commit .githooks/commit-msg .githooks/pre-push .githooks/lib/common.sh \
-            .claude/skills/git-workflow/SKILL.md .claude/skills/pr-review-loop/SKILL.md; do
+            .agents/skills/git-workflow/SKILL.md .agents/skills/pr-review-loop/SKILL.md; do
             cmp "$f" "repo-files/$f"
+          done
+          for s in git-workflow pr-review-loop; do
+            for base in . repo-files; do
+              test "$(readlink "$base/.claude/skills/$s")" = "../../.agents/skills/$s"
+            done
           done
           diff <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' AGENTS.md) \
             <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' repo-files/AGENTS.md)
