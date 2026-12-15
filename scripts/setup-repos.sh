@@ -71,7 +71,7 @@ open_pull_request() {
 ## Summary
 Add the organization's repository files from `Noosphaira/.github` `repo-files/`:
 - `AGENTS.md` with the universal rules and an empty Project section.
-- The `git-workflow` and `pr-review-loop` skills in `.claude/skills/`.
+- The `git-workflow` and `pr-review-loop` skills in `.agents/skills/` (Codex, Pi), with links to them in `.claude/skills/` (Claude Code).
 - The git hooks in `.githooks/`.
 
 ## Category
