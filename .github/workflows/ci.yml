@@ -25,17 +25,25 @@ jobs:
           docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.11.0 -x -P /mnt/repo-files/.githooks \
             /mnt/repo-files/.githooks/pre-commit /mnt/repo-files/.githooks/commit-msg \
             /mnt/repo-files/.githooks/pre-push /mnt/repo-files/.githooks/lib/common.sh \
-            /mnt/scripts/setup-repos.sh /mnt/scripts/test-hooks.sh /mnt/rulesets/apply.sh /mnt/agent/gh-app-token
+            /mnt/scripts/setup-repos.sh /mnt/scripts/test-setup-repos.sh /mnt/scripts/test-hooks.sh /mnt/rulesets/apply.sh /mnt/agent/gh-app-token
 
       - name: Check that this repository's own hooks and skills match repo-files/
         run: |
           set -eo pipefail
           for f in .githooks/pre-commit .githooks/commit-msg .githooks/pre-push .githooks/lib/common.sh \
-            .claude/skills/git-workflow/SKILL.md .claude/skills/pr-review-loop/SKILL.md; do
+            .agents/skills/git-workflow/SKILL.md .agents/skills/pr-review-loop/SKILL.md; do
             cmp "$f" "repo-files/$f"
+          done
+          for s in git-workflow pr-review-loop; do
+            for base in . repo-files; do
+              test "$(readlink "$base/.claude/skills/$s")" = "../../.agents/skills/$s"
+            done
           done
           diff <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' AGENTS.md) \
             <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' repo-files/AGENTS.md)
+
+      - name: Test repository setup offline
+        run: bash scripts/test-setup-repos.sh
 
       - name: Install gitleaks
         env:
