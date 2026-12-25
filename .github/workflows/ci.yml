@@ -25,7 +25,7 @@ jobs:
           docker run --rm -v "$PWD:/mnt:ro" koalaman/shellcheck:v0.11.0 -x -P /mnt/repo-files/.githooks \
             /mnt/repo-files/.githooks/pre-commit /mnt/repo-files/.githooks/commit-msg \
             /mnt/repo-files/.githooks/pre-push /mnt/repo-files/.githooks/lib/common.sh \
-            /mnt/scripts/setup-repos.sh /mnt/scripts/test-hooks.sh /mnt/rulesets/apply.sh /mnt/agent/gh-app-token
+            /mnt/scripts/setup-repos.sh /mnt/scripts/test-setup-repos.sh /mnt/scripts/test-hooks.sh /mnt/rulesets/apply.sh /mnt/agent/gh-app-token
 
       - name: Check that this repository's own hooks and skills match repo-files/
         run: |
@@ -41,6 +41,9 @@ jobs:
           done
           diff <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' AGENTS.md) \
             <(sed -n '/BEGIN UNIVERSAL/,/END UNIVERSAL/p' repo-files/AGENTS.md)
+
+      - name: Test repository setup offline
+        run: bash scripts/test-setup-repos.sh
 
       - name: Install gitleaks
         env:
