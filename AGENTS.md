@@ -10,7 +10,7 @@
 
 ### Setup
 - Before the first commit in a session, run `git config core.hooksPath`. If the output is not `.githooks`, run `git config core.hooksPath .githooks`.
-- Push, open pull requests and merge as the GitHub App `noosphere-agent`. The SessionStart hook sets `GH_TOKEN` to the App's token. Before the first push in a session, run `gh api /installation/repositories --silent`. If it fails, stop and report a blocker. Do not push with the user's credentials.
+- Push, open pull requests and merge as the GitHub App `noosphere-agent`. The dev PC's native agents use a GitHub App helper. The `gh` wrapper supplies the token for each command. A shell-wide `GH_TOKEN` is unnecessary. Before the first push in a session, run `gh api /installation/repositories --silent`. If it fails, stop and report a blocker. Do not push with the user's credentials.
 
 ### Branches
 - `master` holds released code. `develop` is the integration branch and the default branch.
