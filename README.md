@@ -87,5 +87,5 @@ Coding agents push and open pull requests as the GitHub App `noosphere-agent`. A
 1. Copy `agent/gh-app-token` to `~/.local/bin/gh-app-token` and make it executable.
 2. Put the App's private key at `~/.config/gh-app/private-key.pem` with mode 600.
 3. Create `~/.config/gh-app/config` with `APP_ID`, `INSTALLATION_ID` and `PRIVATE_KEY`.
-4. In `~/.claude/settings.json`, add a `SessionStart` hook that runs `"$HOME/.local/bin/gh-app-token" --env >> "$CLAUDE_ENV_FILE"`, and set `"attribution": { "commit": "", "pr": "" }`.
-5. In a new Claude Code session, `gh api /installation/repositories --jq .total_count` prints the number of repositories the App can use.
+4. On the dev PC, follow the [native agent setup](https://github.com/Noosphaira/services-and-setups/blob/develop/GitHub/README.md#native-agent-sessions-on-the-dev-pc). Claude Code loads the helper through its session hook. Codex loads it through Bash. Antigravity uses a command hook.
+5. In a new agent session, run `gh api /installation/repositories --silent`. A successful exit confirms installation access. The wrapper supplies the token to that command. Keep personal credentials out of agent shells.
